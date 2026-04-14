@@ -1,46 +1,24 @@
-// inputs
-const loan = document.getElementById("l1");
-const ai = document.getElementById("l2");
-const lt = document.getElementById("l3");
+const inc=document.getElementById("inc");
+const dec=document.getElementById("dec");
+const res=document.getElementById("res");
+let show=document.getElementById("num");
 
-// outputs
-const mp = document.getElementById("m1");
-const tp = document.getElementById("m2");
-const ti = document.getElementById("m3");
+let n=0;
+dec.addEventListener('click', function dec(){
 
-const btn = document.getElementById("btn1");
+  n--;
+  show.innerText=n;
+})
 
-// initialize display values
-mp.setAttribute("data-val", "$0.00");
-tp.setAttribute("data-val", "$0.00");
-ti.setAttribute("data-val", "$0.00");
+inc.addEventListener('click', function inc(){
+  n++;
+  show.innerText=n;
+})
 
-btn.addEventListener("click", cal);
 
-function cal() {
-  const P = parseFloat(loan.value);
-  const annualRate = parseFloat(ai.value);
-  const years = parseFloat(lt.value);
+res.addEventListener('click', function inc(){
+  show.innerText=0;
+})
 
-  if (isNaN(P) || isNaN(annualRate) || isNaN(years) || P <= 0 || annualRate <= 0 || years <= 0) {
-    alert("Please enter valid values greater than zero.");
-    return;
-  }
 
-  const r = annualRate / 12 / 100;
-  const n = years * 12;
 
-  const EMI = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-  const totalPayment = EMI * n;
-  const totalInterest = totalPayment - P;
-
-  // use setAttribute so CSS ::after content picks up the values
-  mp.setAttribute("data-val", "$" + EMI.toFixed(2));
-  tp.setAttribute("data-val", "$" + totalPayment.toFixed(2));
-  ti.setAttribute("data-val", "$" + totalInterest.toFixed(2));
-}
-
-// also trigger on Enter key
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Enter") cal();
-});
