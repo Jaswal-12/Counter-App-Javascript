@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Counter-App</title>
-  <!-- <link >
-    -->
-  <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Posts</title>
+  <link rel="stylesheet" href="index.css" />
 </head>
 <body>
-  <h1>Counter App</h1>
-  <h2 id="num">0</h2>
-  <button id="inc" onclick="inc">Increase</button>
-  <button id="dec" onclick="dec">Decrease</button>
-  <button id="res" onclick="res">Reset</button>
+  <header>
+    <h1>Awesome Posts</h1>
+    <p class="subtitle">Discover amazing content from around the world</p>
+  </header>
+
+  <div class="posts-container">
+    <div class="loading">Loading posts...</div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>
